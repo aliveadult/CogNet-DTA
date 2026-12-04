@@ -50,39 +50,6 @@ The framework processes multi-modal inputs through four specialized pathways:
 
 ---
 
-## 📂 Dataset Preparation
-
-The model requires three specific data components: **CSV Labels**, **ESM Embeddings**, and **Residue-Residue Contact Probability Maps**.
-
-### 1. Directory Structure
-Please organize your data directory as referenced in `configss.py`:
-
-```text
-data/
-├── dataset.csv                        # Main label file (SMILES, Sequence, ID, Label)
-├── embeddings/
-│   └── protein_esm_embeddings.pkl     # Pre-computed ESM embeddings (Dict format)
-└── protein_contact_maps_esm/          # Directory containing individual contact-probability .npy files
-    ├── P12345.npy                     # Filename must match 'Target_ID' in CSV
-    ├── Q9XYZ1.npy
-    └── ...
-```
-### 2. Main Data File (`.csv`)
-The CSV file must contain the following columns (as used in `utilss.py`):
-
-| Column Name | Description | Example |
-| --- | --- | --- |
-| `Drug` | SMILES string of the compound | `CC1=C(C=C(C=C1)NC(=O)...` |
-| `Target Sequence` | Amino acid sequence | `MVSWGRFICLVV...` |
-| `Target_ID` | Unique Protein ID (links to `.npy` map) | `NP_005148.2` |
-| `Label` | Continuous affinity, bioactivity, or potency value (e.g., $pK_i$, $pK_d$, or $pAC_{50}$) | `7.36` |
-
-### 3. Auxiliary Data
-
-* **ESM Embeddings (`.pkl`):** A Python dictionary where keys are protein sequences and values are 1280-dimensional vectors.
-* **Contact Probability Maps (`.npy`):** Continuous residue-residue contact likelihood matrices in $[0,1]$, generated from ESM-based structural prediction. The filename must strictly match the `Target_ID` in the CSV.
-
-
 ## 🛠️ Installation & Requirements
 
 1. **Clone the repository:**
